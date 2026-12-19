@@ -1,0 +1,6 @@
+#include "paw3222.overlay"
+
+/* Diagnostic only: pass relative events directly to ZMK. */
+&trackball_central_listener {
+    /delete-property/ input-processors;
+};

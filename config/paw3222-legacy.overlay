@@ -1,0 +1,7 @@
+#include "paw3222.overlay"
+
+/* Match the 19mm branch sensor settings while retaining DYA. */
+&trackball_central {
+    spi-max-frequency = <2000000>;
+    /delete-property/ force-awake;
+};
