@@ -1,0 +1,14 @@
+#include "paw3222.overlay"
+
+/* Match the 19mm branch sensor settings while retaining DYA. */
+&trackball_central {
+    spi-max-frequency = <2000000>;
+    /delete-property/ force-awake;
+};
+
+/* Correct both pointer axes after gesture and scroll handling. */
+&trackball_central_listener {
+    input-processors = <&mg &scroll_runtime_input_processor
+                        &mouse_runtime_input_processor &zip_scroll_scaler 1 60
+                        &inertial_scroll &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
+};
